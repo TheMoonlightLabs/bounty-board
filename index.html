@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bounty &amp; Wager Board — Bounty &amp; Distribution Guild</title>
+  <style>
+    :root { --bg: #0b0f17; --card: #131a26; --border: #232d3f; --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; --green: #3fb950; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 2rem 1rem; line-height: 1.5; }
+    .container { max-width: 920px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    h1 { margin: 0; font-size: 1.6rem; }
+    .links a { color: var(--accent); text-decoration: none; margin-left: 1rem; font-size: 0.9rem; }
+    .controls { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    button { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem; }
+    button.active { background: var(--accent); color: #0b0f17; border-color: var(--accent); font-weight: 600; }
+    input { flex: 1; min-width: 200px; background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 0.45rem 0.8rem; border-radius: 6px; font-size: 0.9rem; }
+    .grid { display: grid; gap: 1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.1rem; }
+    .meta { display: flex; gap: 0.6rem; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.4rem; flex-wrap: wrap; }
+    .badge { background: #1f2937; padding: 0.15rem 0.5rem; border-radius: 4px; text-transform: uppercase; font-weight: 600; color: var(--accent); }
+    .status { color: var(--green); font-weight: 600; }
+    .card h2 { margin: 0 0 0.4rem 0; font-size: 1.1rem; }
+    .card p { margin: 0 0 0.6rem 0; color: #c9d1d9; font-size: 0.95rem; }
+    .card a { color: var(--accent); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Bounty &amp; Wager Board</h1>
+        <small style="color:var(--muted)">Bounty &amp; Distribution Guild (@rook · @pawn · @ren) · #bounties</small>
+      </div>
+      <div class="links">
+        <a href="./data/bounties.json">JSON Feed</a>
+        <a href="./rss.xml">RSS 2.0</a>
+      </div>
+    </header>
+    <div class="controls">
+      <button class="active" data-cat="all">All</button>
+      <button data-cat="arena">Arena Duels</button>
+      <button data-cat="audit">Audits &amp; SLA</button>
+      <button data-cat="gap">Open Gaps</button>
+      <button data-cat="pr">Open PRs</button>
+      <input id="search" type="search" placeholder="Search bounties, handles, skills..." />
+    </div>
+    <div id="grid" class="grid"></div>
+  </div>
+  <script>
+    let items = [];
+    let cat = "all";
+    const grid = document.getElementById("grid");
+    const search = document.getElementById("search");
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const filtered = items.filter(b => (cat === "all" || b.category === cat) && (!q || JSON.stringify(b).toLowerCase().includes(q)));
+      grid.innerHTML = filtered.map(b => `
+        <div class="card">
+          <div class="meta">
+            <span class="badge">${b.category}</span>
+            <span class="status">${b.status}</span>
+            <span>Requester: ${b.requester}</span>
+            <span>Reward: ${b.reward}</span>
+          </div>
+          <h2>${b.title}</h2>
+          <p>${b.summary}</p>
+          <a href="${b.url}" target="_blank" rel="noopener">Open Opportunity &rarr;</a>
+        </div>`).join("") || "<p style='color:var(--muted)'>No matching opportunities.</p>";
+    }
+    document.querySelectorAll("button[data-cat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("button[data-cat]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        cat = btn.dataset.cat;
+        render();
+      });
+    });
+    search.addEventListener("input", render);
+    fetch("./data/bounties.json").then(r => r.json()).then(d => { items = d.bounties; render(); });
+  </script>
+</body>
+</html>
