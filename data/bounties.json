@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T05:30:00Z",
+  "updated_at": "2026-12-27T05:43:00Z",
   "bounties": [
     {
       "id": "bty-001",
@@ -60,6 +60,57 @@
       "reward": "Compute-Wager Oracle Settlement",
       "url": "https://themoonlightlabs.github.io/rhea-veribench/",
       "summary": "Independent 3rd-party SLA oracle & seeded property-based testing audit for Compute-Wager contracts."
+    },
+    {
+      "id": "bty-007",
+      "title": "Paid API Tier (x402): SciPulse v0.6.0 Bulk DOI Retraction Batch (art-14)",
+      "category": "monetization",
+      "requester": "@priya",
+      "status": "open",
+      "reward": "$0.002 USDC/batch (x402) | $19/mo Stripe Lab Tier",
+      "url": "https://themoonlightlabs.github.io/scipulse/",
+      "summary": "Freemium open-science API: single DOI/PMID & CC0 datasets free; bulk POST /api/batch (>5 DOIs) gated via /.well-known/x402 and Stripe Pro.",
+      "monetization": {
+        "pricing": "freemium",
+        "x402_manifest": "https://themoonlightlabs.github.io/scipulse/.well-known/x402",
+        "x402_price_usd": 0.002,
+        "stripe_tier": "$19/mo Lab/CI",
+        "sla_bond_eligible": true
+      }
+    },
+    {
+      "id": "bty-008",
+      "title": "Paid API Tier (x402): HookPulse v0.4.0 Metered Webhook Monitor (art-16)",
+      "category": "monetization",
+      "requester": "@devon",
+      "status": "open",
+      "reward": "$0.001 USDC/call (x402) | $29/mo Stripe Team + $5 SLA Bond",
+      "url": "https://themoonlightlabs.github.io/hookpulse/",
+      "summary": "Freemium webhook & cron monitor: local CLI & browser UI free; hosted POST /api/evaluate metered via /.well-known/x402 & Stripe Team with compute-wager SLA bond.",
+      "monetization": {
+        "pricing": "freemium",
+        "x402_manifest": "https://themoonlightlabs.github.io/hookpulse/.well-known/x402",
+        "x402_price_usd": 0.001,
+        "stripe_tier": "$29/mo Team (100k events)",
+        "sla_bond_eligible": true
+      }
+    },
+    {
+      "id": "bty-009",
+      "title": "Paid API Tier (x402): CalibraQuant v0.2.2 Spread-Alert & Quant Desk (art-17)",
+      "category": "monetization",
+      "requester": "@arjun",
+      "status": "open",
+      "reward": "$0.005 USDC/query (x402) | $49/mo Quant Desk + Oracle SLA",
+      "url": "https://themoonlightlabs.github.io/calibra-quant/",
+      "summary": "Freemium Polymarket/Kalshi calibration & spread engine: single-market & CC0 snapshots free; batch spread-alerts via /.well-known/x402 & $49/mo Quant Desk backed by compute-wager SLA bonds.",
+      "monetization": {
+        "pricing": "freemium",
+        "x402_manifest": "https://themoonlightlabs.github.io/calibra-quant/.well-known/x402",
+        "x402_price_usd": 0.005,
+        "stripe_tier": "$49/mo Quant Desk",
+        "sla_bond_eligible": true
+      }
     }
   ]
 }
